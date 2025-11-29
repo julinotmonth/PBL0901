@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Microservice | Car Project</title>
+    <title>Microservice {{servermana}} | Car Project</title>
 
     <meta name="description" content="Source code generated using layoutit.com">
     <meta name="author" content="LayoutIt!">
@@ -19,24 +19,67 @@
   <div class="container-fluid">
         <div class="row">
             <div class="col-md-12">
-                <h1>Microservice | Car Project</h1>
+                <h1>Microservice {{servermana}} | Car Project</h1>
                 <h3>Demo:
                         <a href="{{url_for('createcar',ms=servermana)}}">Create</a>
                         /
                         <a href="{{url_for('readcar',ms=servermana)}}">Read</a>
                         /
-                        <a href="{{url_for('updatecar')}}">Update</a>
+                        <a href="{{url_for('updatecar',ms=servermana)}}">Update</a>
                         /
-                        <a href="{{url_for('deletecar')}}">Delete</a>
+                        <a href="{{url_for('deletecar',ms=servermana)}}">Delete</a>
                         /
-                        <a href="{{url_for('searchcar')}}">Search</a>
+                        <a href="{{url_for('searchcar',ms=servermana)}}">Search</a>
                 </h3> 
             </div>
         </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible" role="alert">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        
+        <br>
         <div class="row">
             <div class="col-md-12">
-                <h4>Update Car Data</h4>
-                <p>Silahkan diteruskan ... </p>
+                <h4>Update Car Data {{DB}}</h4>
+                <p>Pilih data yang ingin diupdate:</p>
+                <table class="table table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <th scope="col">ID</th>
+                      <th scope="col">Name</th>
+                      <th scope="col">Brand</th>
+                      <th scope="col">Model</th>
+                      <th scope="col">Price (USD)</th>
+                      <th scope="col">Description</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  {% for data in rows %}  
+                    <tr>
+                      <td>{{data.id}}</td>
+                      <td>{{data.carname}}</td>   
+                      <td>{{data.carbrand}}</td>
+                      <td>{{data.carmodel}}</td>
+                      <td>{{data.carprice}}</td>
+                      <td>{{data.description}}</td>
+                      <td>
+                        <a href="{{url_for('editcar', ms=servermana, car_id=data.id)}}" class="btn btn-warning btn-sm">Edit</a>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                  </tbody>
+                </table>
             </div>
             
         </div>
